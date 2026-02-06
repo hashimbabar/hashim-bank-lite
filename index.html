@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hashim Bank Lite</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">HB</div>
+      <div>
+        <div class="brand-title">Hashim Bank Lite</div>
+        <div class="brand-subtitle">Client-side banking dashboard</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="resetBtn" class="btn btn-ghost" type="button" title="Reset account data">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN CARD -->
+    <section id="loginView" class="card">
+      <h1 class="card-title">Sign in</h1>
+      <p class="muted">Demo only. No real authentication. This is a front-end project.</p>
+
+      <form id="loginForm" class="form" autocomplete="off">
+        <label class="field">
+          <span>Username</span>
+          <input id="username" type="text" placeholder="hashim" minlength="2" required />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" placeholder="••••••••" minlength="4" required />
+        </label>
+
+        <button class="btn btn-primary" type="submit">Enter dashboard</button>
+
+        <p class="muted tiny">
+          Tip: Use any username/password. This is just a UI gate.
+        </p>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardView" class="stack hidden" aria-live="polite">
+      <section class="card">
+        <div class="dashboard-head">
+          <div>
+            <h2 class="card-title">Dashboard</h2>
+            <p class="muted" id="welcomeText">Welcome.</p>
+          </div>
+
+          <div class="chip" id="sessionChip" title="Session state">
+            Signed in
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Balance</div>
+            <div class="stat-value" id="balanceValue">$0.00</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total deposited</div>
+            <div class="stat-value" id="depositValue">$0.00</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total withdrawn</div>
+            <div class="stat-value" id="withdrawValue">$0.00</div>
+          </div>
+        </div>
+
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="grid">
+        <!-- Deposit -->
+        <section class="card">
+          <h3 class="card-title">Deposit</h3>
+          <p class="muted tiny">Add funds to your balance.</p>
+
+          <form id="depositForm" class="form">
+            <label class="field">
+              <span>Amount</span>
+              <input id="depositInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="100.00" required />
+            </label>
+
+            <button class="btn btn-success" type="submit">Deposit</button>
+          </form>
+        </section>
+
+        <!-- Withdraw -->
+        <section class="card">
+          <h3 class="card-title">Withdraw</h3>
+          <p class="muted tiny">Remove funds if available.</p>
+
+          <form id="withdrawForm" class="form">
+            <label class="field">
+              <span>Amount</span>
+              <input id="withdrawInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="50.00" required />
+            </label>
+
+            <button class="btn btn-danger" type="submit">Withdraw</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Recent activity</h3>
+        <p class="muted tiny">Saved locally in your browser.</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Type</th>
+                <th class="right">Amount</th>
+                <th class="right">Balance after</th>
+              </tr>
+            </thead>
+            <tbody id="activityBody">
+              <!-- rows inserted by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="footer-actions">
+        <button id="signOutBtn" class="btn btn-ghost" type="button">Sign out</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="muted tiny">Built by Hashim Babar. Front-end demo only.</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

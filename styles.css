@@ -1,0 +1,210 @@
+:root{
+  --bg: #0b1220;
+  --card: #111a2e;
+  --card2: #0f1830;
+  --text: #e8eefc;
+  --muted: #aeb9d8;
+  --border: rgba(255,255,255,0.10);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+  --primary: #4f7cff;
+  --success: #2ee59d;
+  --danger: #ff5c7a;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--text);
+  background:
+    radial-gradient(900px 600px at 10% 10%, rgba(79,124,255,0.20), transparent 60%),
+    radial-gradient(900px 600px at 90% 20%, rgba(46,229,157,0.12), transparent 60%),
+    var(--bg);
+}
+
+.container{
+  width: min(980px, 92vw);
+  margin: 28px auto;
+}
+
+.hidden{ display: none !important; }
+
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,18,32,0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo{
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: linear-gradient(135deg, rgba(79,124,255,0.95), rgba(46,229,157,0.85));
+  color: #08101f;
+}
+.brand-title{ font-weight: 800; letter-spacing: 0.2px; }
+.brand-subtitle{ font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.card{
+  background: linear-gradient(180deg, rgba(17,26,46,0.90), rgba(15,24,48,0.90));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-title{
+  margin: 0 0 8px 0;
+  font-size: 20px;
+}
+.muted{ color: var(--muted); margin: 0 0 12px 0; }
+.tiny{ font-size: 12px; }
+
+.stack{ display: grid; gap: 16px; }
+
+.form{ display: grid; gap: 12px; margin-top: 10px; }
+.field{ display: grid; gap: 6px; }
+.field span{ font-size: 13px; color: var(--muted); }
+
+input{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  outline: none;
+}
+input:focus{
+  border-color: rgba(79,124,255,0.70);
+  box-shadow: 0 0 0 4px rgba(79,124,255,0.15);
+}
+
+.btn{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 650;
+}
+.btn:hover{ filter: brightness(1.06); }
+.btn:active{ transform: translateY(1px); }
+
+.btn-primary{
+  background: rgba(79,124,255,0.20);
+  border-color: rgba(79,124,255,0.55);
+}
+.btn-success{
+  background: rgba(46,229,157,0.16);
+  border-color: rgba(46,229,157,0.55);
+}
+.btn-danger{
+  background: rgba(255,92,122,0.15);
+  border-color: rgba(255,92,122,0.55);
+}
+.btn-ghost{
+  background: transparent;
+}
+
+.dashboard-head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chip{
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.stat{
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+}
+.stat-label{ color: var(--muted); font-size: 12px; }
+.stat-value{ font-weight: 800; font-size: 18px; margin-top: 6px; }
+
+.notice{
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.notice.ok{ color: var(--success); }
+.notice.bad{ color: var(--danger); }
+
+.grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px){
+  .stats{ grid-template-columns: 1fr; }
+  .grid{ grid-template-columns: 1fr; }
+}
+
+.table-wrap{
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  background: rgba(255,255,255,0.03);
+}
+.table th, .table td{
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+.table th{
+  color: var(--muted);
+  font-weight: 700;
+}
+.right{ text-align: right; }
+
+.footer-actions{
+  display: flex;
+  justify-content: flex-end;
+}
+.footer{
+  padding: 22px 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  background: rgba(11,18,32,0.55);
+  backdrop-filter: blur(10px);
+}
